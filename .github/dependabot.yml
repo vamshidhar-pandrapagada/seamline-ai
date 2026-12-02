@@ -1,6 +1,7 @@
 # Written by SWERepo (SWEREPO-SPEC §6.1). Weekly updates for GitHub Actions and Python dependencies, each new
 # version proposed once it is a week old: a broken or malicious release is usually caught and pulled by then
-# (ADR-20261123-cc8d). Security updates don't wait.
+# (ADR-20261123-cc8d). Security updates don't wait. Python's minor and patch updates come as one pull request; each
+# major version, and each action's update (a new pinned commit that runs in CI), stays a pull request of its own.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -15,3 +16,7 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
